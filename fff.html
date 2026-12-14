@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>I'm Genuinely Sorry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-soft: #f5dfb0;
+      --gold-antique: #d4ae5e;
+      --cream: #f8f3ea;
+      --cream-muted: rgba(248, 243, 234, 0.72);
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --glare-x: 50%;
+      --glare-y: 35%;
+      --dawn-bright: 0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      background: #060b18;
+      color: var(--cream);
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* =================================================
+       5 EMOTIONAL BACKGROUNDS (DARKNESS TO SOFT DAWN)
+       ================================================= */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 2.2s ease-in-out;
+      z-index: 1;
+    }
+    .sky-layer.active {
+      opacity: 1;
+    }
+
+    .sky-1 { background: radial-gradient(circle at 50% 18%, #132347 0%, #091229 55%, #040814 100%); }
+    .sky-2 { background: radial-gradient(circle at 50% 20%, #1b3154 0%, #0e1c36 55%, #060d1c 100%); }
+    .sky-3 { background: radial-gradient(circle at 50% 25%, #3d2415 0%, #1d1318 55%, #0b0a12 100%); }
+    .sky-4 { background: radial-gradient(circle at 50% 18%, #181a45 0%, #0c0e29 58%, #050614 100%); }
+    .sky-5 { background: radial-gradient(circle at 50% 22%, #422930 0%, #1e1629 55%, #0d0c19 100%); }
+
+    /* Soft Golden Dawn Glow on Forgiveness */
+    .dawn-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(
+        circle at 50% 22%,
+        rgba(245, 206, 134, 0.34) 0%,
+        rgba(218, 146, 118, 0.16) 45%,
+        transparent 80%
+      );
+      opacity: var(--dawn-bright);
+      transition: opacity 1.2s ease;
+    }
+
+    /* FLOATING WHISPER WORDS LAYER */
+    .whisper-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .whisper-word {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(245, 223, 176, 0.13);
+      font-family: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      font-style: italic;
+      white-space: nowrap;
+      letter-spacing: 1px;
+      animation: driftWhisper linear infinite;
+    }
+
+    @keyframes driftWhisper {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      18% { opacity: 1; }
+      82% { opacity: 0.9; }
+      100% {
+        transform: translateY(-112vh) translateX(18px);
+        opacity: 0;
+      }
+    }
+
+    /* Atmospheric Particle + Touch Dust Canvas */
+    #moodCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* =================================================
+       INTRO: RAIN-STREAKED FOGGY GLASS WINDOW
+       ================================================= */
+    .fog-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 35%, #111f3d 0%, #060b18 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.4s ease-in-out, visibility 1.4s ease-in-out;
+    }
+
+    .fog-intro.cleared {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .fog-underneath {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 24px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .fog-underneath .small-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      color: var(--gold-soft);
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+
+    .fog-underneath h1 {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.45;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 24px rgba(212, 174, 94, 0.25);
+    }
+
+    .fog-underneath p {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.92rem;
+      color: var(--cream-muted);
+      line-height: 1.65;
+    }
+
+    #fogCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 1.1s ease;
+    }
+
+    .fog-action-layer {
+      position: absolute;
+      bottom: 13vh;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .fog-wipe-hint {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.84rem;
+      color: rgba(245, 223, 176, 0.85);
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      animation: gentleBreath 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBreath {
+      0%, 100% { opacity: 0.52; }
+      50% { opacity: 1; }
+    }
+
+    .open-letter-btn {
+      pointer-events: auto;
+      background: rgba(11, 20, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 174, 94, 0.65);
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 0 16px rgba(212, 174, 94, 0.14);
+      transition: transform 0.25s ease, background 0.3s ease;
+    }
+
+    .open-letter-btn:hover {
+      background: rgba(212, 174, 94, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* =================================================
+       TOP MINIMAL HUD
+       ================================================= */
+    .top-hud {
+      position: fixed;
+      top: 12px;
+      left: 0;
+      right: 0;
+      padding: 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 60;
+    }
+
+    .glass-pill {
+      background: rgba(10, 17, 36, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 174, 94, 0.38);
+      color: var(--gold-soft);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 11px;
+    }
+    .eq-bars span {
+      width: 2px;
+      height: 4px;
+      background: var(--gold-antique);
+      border-radius: 2px;
+    }
+    .eq-bars.playing span {
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bars.playing span:nth-child(2) { animation-delay: 0.24s; }
+    .eq-bars.playing span:nth-child(3) { animation-delay: 0.48s; }
+
+    @keyframes eqPulse {
+      0% { height: 3.5px; }
+      100% { height: 11px; }
+    }
+
+    .page-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .p-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50px;
+      background: rgba(245, 223, 176, 0.22);
+      transition: all 0.6s ease;
+    }
+    .p-dot.active {
+      width: 24px;
+      background: var(--gold-soft);
+      box-shadow: 0 0 12px rgba(245, 223, 176, 0.65);
+    }
+    .p-dot.done {
+      background: rgba(212, 174, 94, 0.6);
+    }
+
+    /* =================================================
+       MAIN FROSTED GLASS SORRY CARD STAGE
+       ================================================= */
+    .stage-main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 54px 14px 14px;
+      perspective: 1400px;
+    }
+
+    .sorry-card {
+      width: 100%;
+      max-width: 565px;
+      flex: 1;
+      max-height: 685px;
+      margin: auto;
+      border-radius: 28px;
+      padding: 10px;
+      position: relative;
+      background: rgba(12, 20, 40, 0.46);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(212, 174, 94, 0.36);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 245, 225, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 1;
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d;
+      transition: opacity 1.25s ease-in-out, transform 0.22s ease-out, background 1.5s ease;
+    }
+
+    .sorry-card.fading {
+      opacity: 0;
+    }
+
+    .card-mood-1 { background: rgba(11, 21, 44, 0.54); }
+    .card-mood-2 { background: rgba(16, 30, 54, 0.52); }
+    .card-mood-3 { background: rgba(34, 21, 20, 0.54); }
+    .card-mood-4 { background: rgba(15, 17, 46, 0.54); }
+    .card-mood-5 { background: rgba(38, 21, 33, 0.56); }
+
+    .foil-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background: radial-gradient(
+        circle at var(--glare-x) var(--glare-y),
+        rgba(245, 223, 176, 0.12) 0%,
+        rgba(212, 174, 94, 0.04) 30%,
+        transparent 62%
+      );
+      mix-blend-mode: screen;
+    }
+
+    .fine-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.09;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    .card-chamber {
+      flex: 1;
+      border: 1px solid rgba(212, 174, 94, 0.28);
+      border-radius: 20px;
+      padding: 20px 22px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .corner-tick {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(212, 174, 94, 0.58);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .ct-tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
+    .ct-tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
+    .ct-bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
+    .ct-br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+
+    /* =================================================
+       TAP-TO-LIGHT INTERACTIVE WAX CANDLES
+       ================================================= */
+    .wax-candle {
+      position: absolute;
+      bottom: 8px;
+      width: 50px;
+      height: 68px;
+      z-index: 12;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      padding-bottom: 4px;
+      transition: transform 0.25s ease;
+    }
+    .wax-candle:active {
+      transform: scale(0.94);
+    }
+    .candle-left { left: 6px; }
+    .candle-right { right: 6px; }
+
+    .candle-halo {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 206, 115, 0.38) 0%,
+        rgba(255, 150, 60, 0.14) 45%,
+        transparent 72%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+
+    .wax-candle.lit .candle-halo {
+      opacity: 1;
+      animation: candleGlow 2.6s ease-in-out infinite alternate;
+    }
+    .candle-right.lit .candle-halo { animation-delay: -1.1s; }
+
+    @keyframes candleGlow {
+      0% { transform: translateX(-50%) scale(0.92); opacity: 0.7; }
+      50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+      100% { transform: translateX(-50%) scale(0.97); opacity: 0.82; }
+    }
+
+    .candle-flame {
+      transform-origin: 15px 16px;
+      opacity: 0;
+      transform: scale(0.2);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .wax-candle.lit .candle-flame {
+      opacity: 1;
+      animation: waxFlame 1.8s ease-in-out infinite alternate;
+    }
+    .candle-right.lit .candle-flame { animation-delay: -0.75s; }
+
+    @keyframes waxFlame {
+      0% { transform: scaleY(0.94) rotate(-2.5deg); }
+      50% { transform: scaleY(1.06) rotate(2deg); }
+      100% { transform: scaleY(0.98) rotate(-1.5deg); }
+    }
+
+    .candle-tap-ring {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-soft);
+      pointer-events: none;
+      animation: pingCandle 1.8s ease-out infinite;
+    }
+
+    .wax-candle.lit .candle-tap-ring {
+      display: none;
+    }
+
+    @keyframes pingCandle {
+      0% { transform: translateX(-50%) scale(0.65); opacity: 0.9; }
+      100% { transform: translateX(-50%) scale(1.55); opacity: 0; }
+    }
+
+    /* =================================================
+       CARD HEADER & MUSIC-REACTIVE HALO
+       ================================================= */
+    .card-header {
+      text-align: center;
+      z-index: 4;
+      width: 100%;
+    }
+
+    .chapter-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      letter-spacing: 1.6px;
+      color: var(--gold-soft);
+      opacity: 0.85;
+    }
+
+    .chapter-title {
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-top: 2px;
+    }
+
+    .hairline-rule {
+      width: 90px;
+      height: 1px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
+    }
+
+    .halo-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 8px 0 4px;
+      z-index: 4;
+      flex-shrink: 0;
+    }
+
+    .halo-zone.plead-wiggle {
+      animation: cuteWiggle 0.48s ease;
+    }
+
+    @keyframes cuteWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      55% { transform: rotate(5deg); }
+      80% { transform: rotate(-2.5deg); }
+    }
+
+    .halo-ring-outer {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(248, 243, 234, 0.14) 0%, rgba(10, 17, 36, 0.38) 72%);
+      border: 1px solid rgba(212, 174, 94, 0.5);
+      box-shadow:
+        0 0 32px rgba(212, 174, 94, 0.16),
+        inset 0 0 22px rgba(245, 223, 176, 0.08);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, border-color 0.15s ease-out;
+    }
+
+    .halo-ring-outer::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 174, 94, 0.34);
+      animation: orbitSlow 38s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes orbitSlow {
+      100% { transform: rotate(360deg); }
+    }
+
+    .cartoon-png {
+      width: 114px;
+      height: 114px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.42));
+      animation: floatSoft 4.2s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .page-tag {
+      margin-top: -11px;
+      background: rgba(9, 15, 32, 0.88);
+      border: 1px solid rgba(212, 174, 94, 0.5);
+      color: var(--gold-soft);
+      padding: 2px 15px;
+      border-radius: 50px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      z-index: 5;
+    }
+
+    /* =================================================
+       PURE ULTRA-SLOW FADE STAGE + HOLD PAUSE + 2x TAP
+       ================================================= */
+    .fade-stage {
+      width: 100%;
+      flex: 1;
+      min-height: 152px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px 14px;
+      z-index: 4;
+      cursor: pointer;
+    }
+
+    .fade-line {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      font-size: 1.14rem;
+      line-height: 1.9;
+      font-weight: 400;
+      color: var(--cream);
+      background: rgba(255, 250, 240, 0.045);
+      border-top: 1px solid rgba(212, 174, 94, 0.24);
+      border-bottom: 1px solid rgba(212, 174, 94, 0.24);
+      border-radius: 16px;
+      padding: 17px 15px;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+      pointer-events: none;
+    }
+
+    .fade-line.visible {
+      opacity: 1;
+    }
+
+    .fade-line.final-emphasis {
+      font-weight: 700;
+      font-size: 1.18rem;
+      color: var(--gold-soft);
+      background: rgba(212, 174, 94, 0.09);
+      border: 1px solid rgba(212, 174, 94, 0.48);
+      box-shadow: inset 0 0 24px rgba(212, 174, 94, 0.12);
+    }
+
+    .candle-prompt-msg {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--gold-soft);
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(212, 174, 94, 0.07);
+      border: 1px dashed rgba(212, 174, 94, 0.42);
+      transition: opacity 1s ease;
+    }
+
+    .candle-prompt-msg small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+    }
+
+    .read-status-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      z-index: 4;
+      min-height: 24px;
+    }
+
+    .pause-pill {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.7rem;
+      color: var(--gold-soft);
+      opacity: 0.65;
+      letter-spacing: 0.2px;
+      transition: opacity 0.3s ease, color 0.3s ease;
+    }
+
+    .pause-pill.is-paused {
+      opacity: 1;
+      color: #fff3c4;
+      font-weight: 600;
+    }
+
+    .line-pips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .pip {
+      width: 14px;
+      height: 2px;
+      border-radius: 4px;
+      background: rgba(245, 223, 176, 0.2);
+      transition: background 1s ease, width 0.6s ease;
+    }
+    .pip.active {
+      width: 26px;
+      background: var(--gold-soft);
+    }
+    .pip.done {
+      background: rgba(212, 174, 94, 0.55);
+    }
+
+    /* =================================================
+       FINALE SEQUENCE (RAAG KOMENI -> HEART HEAL -> MIST)
+       ================================================= */
+    .finale-chamber {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      flex: 1;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 1.3s ease-in-out;
+      padding: 4px 26px;
+    }
+
+    .finale-chamber.visible {
+      opacity: 1;
+    }
+
+    .finale-step {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      opacity: 0;
+      transition: opacity 0.9s ease-in-out;
+    }
+
+    .finale-step.active {
+      display: flex;
+    }
+
+    .finale-step.shown {
+      opacity: 1;
+    }
+
+    .finale-step h3 {
+      font-size: 1.14rem;
+      color: var(--gold-soft);
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .step-subhint {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+      margin-bottom: 16px;
+      min-height: 18px;
+    }
+
+    /* PLAYFUL RAAG KOMENI / KAAN DHORA INTERACTION */
+    .raag-btn-arena {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 68px;
+      width: 100%;
+      position: relative;
+    }
+
+    .btn-soft-yes {
+      background: linear-gradient(135deg, #f5dfb0 0%, #d4ae5e 100%);
+      color: #0b1429;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 50px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(212, 174, 94, 0.34);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      z-index: 4;
+    }
+
+    .btn-soft-yes:hover {
+      box-shadow: 0 12px 32px rgba(245, 223, 176, 0.5);
+    }
+
+    .btn-soft-no {
+      background: rgba(10, 17, 36, 0.62);
+      color: var(--cream-muted);
+      border: 1px solid rgba(245, 223, 176, 0.34);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Touch-to-Heal Cracked Heart */
+    .heal-heart-btn {
+      position: relative;
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: rgba(10, 17, 36, 0.65);
+      border: 1px solid rgba(212, 174, 94, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .heal-heart-btn.holding {
+      transform: scale(0.95);
+      box-shadow: 0 0 32px rgba(245, 223, 176, 0.45);
+    }
+
+    .heal-progress-svg {
+      position: absolute;
+      inset: -2px;
+      width: calc(100% + 4px);
+      height: calc(100% + 4px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .heal-ring-track {
+      fill: none;
+      stroke: rgba(212, 174, 94, 0.18);
+      stroke-width: 3;
+    }
+
+    .heal-ring-fill {
+      fill: none;
+      stroke: #f5dfb0;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+    }
+
+    .cracked-heart-svg {
+      width: 52px;
+      height: 52px;
+      pointer-events: none;
+      transition: transform 0.2s ease;
+    }
+
+    .heal-heart-btn.holding .cracked-heart-svg {
+      transform: scale(1.08);
+    }
+
+    /* Healed Silver-Mist Scratch Card */
+    .healed-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .healed-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(212, 174, 94, 0.16);
+      border: 1px solid var(--gold-antique);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .healed-title-col {
+      text-align: left;
+    }
+
+    .healed-title-col strong {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .healed-title-col span {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.72rem;
+      color: var(--cream-muted);
+    }
+
+    .mist-scratch-box {
+      position: relative;
+      width: 100%;
+      height: 94px;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 174, 94, 0.45);
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(16, 26, 52, 0.92), rgba(34, 24, 42, 0.92));
+      box-shadow: inset 0 0 22px rgba(212, 174, 94, 0.15);
+      touch-action: none;
+    }
+
+    .secret-promise-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      text-align: center;
+      color: var(--cream);
+      font-size: 0.88rem;
+      line-height: 1.54;
+      z-index: 1;
+    }
+
+    .secret-promise-text b {
+      color: var(--gold-soft);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    #mistScratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: pointer;
+      touch-action: none;
+      transition: opacity 0.95s ease;
+    }
+
+    #mistScratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Bottom Subtle Navigation */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: rgba(10, 17, 36, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 174, 94, 0.32);
+      color: var(--gold-soft);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(212, 174, 94, 0.16);
+    }
+
+    @media (max-width: 480px) {
+      .card-chamber { padding: 16px 14px 16px; }
+      .halo-ring-outer { width: 118px; height: 118px; }
+      .cartoon-png { width: 96px; height: 96px; }
+      .fade-line { font-size: 1rem; line-height: 1.8; padding: 14px 11px; left: 4px; right: 4px; }
+      .fade-line.final-emphasis { font-size: 1.04rem; }
+      .chapter-title { font-size: 1.1rem; }
+      .finale-chamber { padding: 4px 18px; }
+      .wax-candle { width: 42px; height: 56px; bottom: 4px; }
+      .candle-left { left: 4px; }
+      .candle-right { right: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Song (Keep song.mp3 in same folder) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- 5 Emotional Sky Layers -->
+  <div class="sky-layer sky-1 active" id="sky1"></div>
+  <div class="sky-layer sky-2" id="sky2"></div>
+  <div class="sky-layer sky-3" id="sky3"></div>
+  <div class="sky-layer sky-4" id="sky4"></div>
+  <div class="sky-layer sky-5" id="sky5"></div>
+
+  <!-- Soft Dawn Brightening Overlay -->
+  <div class="dawn-overlay"></div>
+
+  <!-- Floating Translucent Whisper Words -->
+  <div class="whisper-layer" id="whisperLayer"></div>
+
+  <!-- 5-Theme Atmospheric Particle + Touch Dust Canvas -->
+  <canvas id="moodCanvas"></canvas>
+
+  <!-- INTRO: RAIN-STREAKED FOGGY WINDOW -->
+  <div class="fog-intro" id="fogIntro">
+    <div class="fog-underneath">
+      <div class="small-kicker">A Quiet Apology</div>
+      <h1>তোমার জন্য লেখা কিছু নীরব কথা</h1>
+      <p>ভুলগুলো স্বীকার করার আর মন থেকে ক্ষমা চাওয়ার একটি ছোট্ট চেষ্টা।</p>
+    </div>
+
+    <canvas id="fogCanvas"></canvas>
+
+    <div class="fog-action-layer">
+      <div class="fog-wipe-hint">ঝাপসা কাঁচটা আঙুল দিয়ে মুছে দাও, অথবা নিচে স্পর্শ করো</div>
+      <button class="open-letter-btn" id="openLetterBtn">নীরব চিঠিটি খোলো</button>
+    </div>
+  </div>
+
+  <!-- Top Minimal HUD -->
+  <div class="top-hud">
+    <button class="glass-pill" id="musicBtn">
+      <div class="eq-bars" id="eqBars"><span></span><span></span><span></span></div>
+      <span id="musicText">Music</span>
+    </button>
+
+    <div class="page-dots" id="pageDots">
+      <span class="p-dot active"></span>
+      <span class="p-dot"></span>
+      <span class="p-dot"></span>
+      <span class="p-dot"></span>
+      <span class="p-dot"></span>
+    </div>
+
+    <button class="glass-pill" id="paceBtn">
+      <span id="paceText">Slow</span>
+    </button>
+  </div>
+
+  <!-- MAIN 5-PAGE PURE SORRY CARD -->
+  <main class="stage-main">
+    <div class="sorry-card card-mood-1" id="sorryCard">
+      <div class="foil-glare"></div>
+      <div class="fine-grain"></div>
+
+      <div class="card-chamber">
+        <span class="corner-tick ct-tl"></span>
+        <span class="corner-tick ct-tr"></span>
+        <span class="corner-tick ct-bl"></span>
+        <span class="corner-tick ct-br"></span>
+
+        <!-- TAP-TO-LIGHT INTERACTIVE WAX CANDLES -->
+        <div class="wax-candle candle-left" id="candleLeft" title="মোমবাতি জ্বালাও">
+          <div class="candle-tap-ring"></div>
+          <div class="candle-halo"></div>
+          <svg width="26" height="48" viewBox="0 0 30 54" fill="none">
+            <g class="candle-flame">
+              <path d="M15 2 C19 9 19.5 14 15 18 C10.5 14 11 9 15 2 Z" fill="#ffb347"/>
+              <path d="M15 6.5 C17 10.5 17 13.5 15 16.2 C13 13.5 13 10.5 15 6.5 Z" fill="#fff6cc"/>
+            </g>
+            <line x1="15" y1="18" x2="15" y2="21.5" stroke="#5a4532" stroke-width="1.3"/>
+            <rect x="9" y="21.5" width="12" height="29" rx="2.5" fill="url(#waxGradL)" stroke="rgba(245,223,176,0.45)" stroke-width="0.8"/>
+            <path d="M9 24 C11 26.5 12 29 11 31 C10 29 9.5 27 9 25 Z" fill="rgba(255,248,232,0.55)"/>
+            <defs>
+              <linearGradient id="waxGradL" x1="9" y1="21" x2="21" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f7ebd2"/>
+                <stop offset="100%" stop-color="#bda47a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="wax-candle candle-right" id="candleRight" title="মোমবাতি জ্বালাও">
+          <div class="candle-tap-ring"></div>
+          <div class="candle-halo"></div>
+          <svg width="26" height="48" viewBox="0 0 30 54" fill="none">
+            <g class="candle-flame">
+              <path d="M15 2 C19 9 19.5 14 15 18 C10.5 14 11 9 15 2 Z" fill="#ffb347"/>
+              <path d="M15 6.5 C17 10.5 17 13.5 15 16.2 C13 13.5 13 10.5 15 6.5 Z" fill="#fff6cc"/>
+            </g>
+            <line x1="15" y1="18" x2="15" y2="21.5" stroke="#5a4532" stroke-width="1.3"/>
+            <rect x="9" y="21.5" width="12" height="29" rx="2.5" fill="url(#waxGradR)" stroke="rgba(245,223,176,0.45)" stroke-width="0.8"/>
+            <path d="M21 24 C19 26.5 18 29 19 31 C20 29 20.5 27 21 25 Z" fill="rgba(255,248,232,0.55)"/>
+            <defs>
+              <linearGradient id="waxGradR" x1="9" y1="21" x2="21" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f7ebd2"/>
+                <stop offset="100%" stop-color="#bda47a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Minimal Emotional Header -->
+        <header class="card-header">
+          <div class="chapter-subtitle" id="chapterSubtitle">Chapter I • Rainy Midnight</div>
+          <h1 class="chapter-title" id="chapterTitle">বৃষ্টিভেজা নীরবতা</h1>
+          <div class="hairline-rule"></div>
+        </header>
+
+        <!-- MUSIC-REACTIVE MINIMALIST HALO FRAME -->
+        <div class="halo-zone" id="haloZone">
+          <div class="halo-ring-outer" id="haloRing">
+            <img
+              id="moodPng"
+              class="cartoon-png"
+              src="mood1.png"
+              alt="Cartoon Mood"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><circle cx=%2260%22 cy=%2260%22 r=%2246%22 fill=%22none%22 stroke=%22%23d4ae5e%22 stroke-width=%221.4%22 stroke-dasharray=%224,4%22 opacity=%220.65%22/><path d=%22M60 84 C39 67 31 53 40 43 C47 35 56 40 60 47 C64 40 73 35 80 43 C89 53 81 67 60 84 Z%22 fill=%22none%22 stroke=%22%23f5dfb0%22 stroke-width=%222%22/></svg>';"
+            />
+          </div>
+          <div class="page-tag" id="pageTag">১ / ৫ • প্রথম কথা</div>
+        </div>
+
+        <!-- Pure Ultra-Slow Fade-In / Fade-Out Text Stage (Hold-Pause & Double-Tap Next) -->
+        <div class="fade-stage" id="fadeStage"></div>
+
+        <!-- Status Hint + Line Progress Pips -->
+        <div class="read-status-bar" id="readStatusBar">
+          <div class="pause-pill" id="pausePill">পজ করতে চেপে ধরো • পরের লাইনে যেতে ডাবল-ট্যাপ করো</div>
+          <div class="line-pips" id="linePips"></div>
+        </div>
+
+        <!-- FINALE CHAMBER: RAAG KOMENI -> HEART HEAL -> MIST SCRATCH -->
+        <div class="finale-chamber" id="finaleChamber">
+
+          <!-- FINALE STEP 1: PLAYFUL RAAG KOMENI / KAAN DHORA -->
+          <div class="finale-step" id="stepRaag">
+            <h3 id="raagTitle">এবার কি তোমার রাগটা একটু কমল?</h3>
+            <div class="step-subhint" id="raagSub">মন থেকে বলো...</div>
+            <div class="raag-btn-arena">
+              <button class="btn-soft-yes" id="raagYesBtn">হ্যাঁ, একটু কমেছে</button>
+              <button class="btn-soft-no" id="raagNoBtn">রাগ কমেনি</button>
+            </div>
+          </div>
+
+          <!-- FINALE STEP 2: TOUCH-TO-HEAL CRACKED HEART -->
+          <div class="finale-step" id="stepHeart">
+            <h3>এবার মন থেকে ক্ষমা করে দাও</h3>
+            <div class="step-subhint" id="healHint">ফাটল জোড়া লাগাতে হৃদয়টি ২ সেকেন্ড চেপে ধরে রাখো</div>
+
+            <button class="heal-heart-btn" id="healHeartBtn" oncontextmenu="return false;" aria-label="Hold to heal">
+              <svg class="heal-progress-svg" viewBox="0 0 110 110">
+                <circle class="heal-ring-track" cx="55" cy="55" r="50"></circle>
+                <circle class="heal-ring-fill" id="healRingFill" cx="55" cy="55" r="50"></circle>
+              </svg>
+
+              <svg class="cracked-heart-svg" viewBox="0 0 64 64" fill="none">
+                <path
+                  id="heartFillShape"
+                  d="M32 54 C14 40 8 28 15 18 C20 11 29 14 32 21 C35 14 44 11 49 18 C56 28 50 40 32 54 Z"
+                  fill="rgba(212, 174, 94, 0.14)"
+                  stroke="#f5dfb0"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  id="heartCrackPath"
+                  d="M32 21 L28 29 L35 35 L29 43 L32 52"
+                  stroke="#091229"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- FINALE STEP 3: HEALED + SILVER-MIST SCRATCH CARD -->
+          <div class="finale-step" id="stepScratch">
+            <div class="healed-badge-row">
+              <div class="healed-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#f5dfb0">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <div class="healed-title-col">
+                <strong>অভিমান গলে গেছে</strong>
+                <span>নিচের কুয়াশা সরিয়ে গোপন প্রতিশ্রুতি দেখো</span>
+              </div>
+            </div>
+
+            <div class="mist-scratch-box" id="mistScratchBox">
+              <div class="secret-promise-text">
+                <!-- Customize your hidden secret promise here -->
+                <b>তোমার জন্য আমার প্রতিশ্রুতি</b>
+                কথা দিলাম, আর কখনো তোমার মন খারাপের কারণ হব না। তুমি আমার সবচেয়ে আপন, সবসময় পাশে থেকো।
+              </div>
+              <canvas id="mistScratchCanvas"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Subtle Navigation -->
+    <div class="bottom-nav">
+      <button class="nav-btn" id="prevBtn">‹ আগের পাতা</button>
+      <button class="nav-btn" id="replayBtn">↻ আবার দেখো</button>
+      <button class="nav-btn" id="nextBtn">পরের পাতা ›</button>
+    </div>
+  </main>
+
+  <script>
+    /* =================================================
+       1. 5-PAGE EMOTIONAL JOURNEY & EXACT SCRIPT
+       ================================================= */
+    const storyPages = [
+      {
+        cardClass: "card-mood-1",
+        atmosphere: "rain",
+        subtitle: "Chapter I • Rainy Midnight",
+        title: "বৃষ্টিভেজা নীরবতা",
+        tag: "১ / ৫ • প্রথম কথা",
+        png: "mood1.png",
+        isFinal: false,
+        lines: [
+          "জানি না কীভাবে শুরু করব, শুধু একটা কথাই বলতে চাই—আমাকে ক্ষমা করে দিও।",
+          "হয়তো কখনো জেনে, কখনো না জেনে তোমাকে অনেক কষ্ট দিয়েছি।",
+          "হয়তো আমার কোনো কথা তোমার খারাপ লেগেছে, আমার কোনো আচরণে তোমার মন ভেঙেছে,",
+          "কখনো তোমার অনুভূতিগুলো বুঝতে পারিনি, কখনো তোমাকে তোমার প্রাপ্য গুরুত্বটুকুও দিতে পারিনি।",
+          "হয়তো অনেক সময় তোমার মনের কথা না বুঝেই নিজের মতো করে চলেছি।",
+          "সবকিছুর জন্য সত্যিই Sorry।"
+        ]
+      },
+      {
+        cardClass: "card-mood-2",
+        atmosphere: "mist",
+        subtitle: "Chapter II • Through the Mist",
+        title: "কুয়াশাচ্ছন্ন মন",
+        tag: "২ / ৫ • অনুভূতি",
+        png: "mood2.png",
+        isFinal: false,
+        lines: [
+          "আমি জানি না আমার কোন কথাটা তোমার মনে কতটা আঘাত দিয়েছে, কোন আচরণটা তোমাকে কতটা কষ্ট দিয়েছে।",
+          "কিন্তু বিশ্বাস করো, তোমাকে কষ্ট দেওয়ার ইচ্ছে কখনোই ছিল না।",
+          "আমি নিখুঁত কেউ নই, আমার অনেক ভুল আছে, অনেক অপূর্ণতা আছে।",
+          "তবুও চাই না আমার ভুলগুলোর কারণে তোমার মনে আমার জন্য কোনো খারাপ অনুভূতি জমে থাকুক।"
+        ]
+      },
+      {
+        cardClass: "card-mood-3",
+        atmosphere: "fireflies",
+        subtitle: "Chapter III • Warm Candlelight",
+        title: "তোমার গুরুত্ব",
+        tag: "৩ / ৫ • উপলব্ধি",
+        png: "mood3.png",
+        isFinal: false,
+        lines: [
+          "তুমি আমার কাছে গুরুত্বপূর্ণ, তাই তোমার কাছে ক্ষমা চাওয়াটাও আমার কাছে গুরুত্বপূর্ণ।",
+          "আমি চাই না শুধু একটা Sorry বলে সবকিছু শেষ করে দিতে।",
+          "আমি চাই আমার আচরণে তুমি বুঝতে পারো যে আমি নিজের ভুলগুলো বুঝতে শিখছি।"
+        ]
+      },
+      {
+        cardClass: "card-mood-4",
+        atmosphere: "stars",
+        subtitle: "Chapter IV • Quiet Starry Night",
+        title: "হৃদয় থেকে ক্ষমা",
+        tag: "৪ / ৫ • প্রার্থনা",
+        png: "mood4.png",
+        isFinal: false,
+        lines: [
+          "আমার বলা না বলা সব কথা, ছোট-বড় সব ভুল, সব অভিমান,",
+          "সব অবহেলা আর তোমাকে দেওয়া প্রতিটা কষ্টের জন্য মন থেকে ক্ষমা চাইছি।",
+          "পারলে আমাকে ক্ষমা করে দিও।",
+          "আর একটা কথা, নিজের যত্ন নিও, কারণ তুমি সত্যিই অনেক স্পেশাল।"
+        ]
+      },
+      {
+        cardClass: "card-mood-5",
+        atmosphere: "dawn",
+        subtitle: "Chapter V • Soft Golden Dawn",
+        title: "নতুন ভোরের আলো",
+        tag: "৫ / ৫ • শেষ কথা",
+        png: "mood5.png",
+        isFinal: true,
+        lines: [
+          "সবশেষে শুধু এটুকুই বলব, আমি হয়তো সবসময় তোমার মনের মতো হতে পারিনি,",
+          "কিন্তু কখনোই চাইনি তোমার মন খারাপের কারণ হতে।",
+          "I'm genuinely sorry for everything. ❤️"
+        ]
+      }
+    ];
+
+    /* =================================================
+       2. FLOATING TRANSLUCENT WHISPER WORDS
+       ================================================= */
+    const whisperLayer = document.getElementById("whisperLayer");
+    const whisperBank = [
+      "ক্ষমা করে দিও",
+      "I'm Sorry",
+      "তুমি স্পেশাল",
+      "বিশ্বাস করো",
+      "আর কষ্ট দেব না",
+      "নিজের যত্ন নিও",
+      "Forgive me",
+      "মন থেকে Sorry"
+    ];
+
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement("span");
+      el.className = "whisper-word";
+      el.textContent = whisperBank[i % whisperBank.length];
+      el.style.left = `${4 + (i * 7.2) % 86}vw`;
+      el.style.fontSize = `${13 + (i % 4) * 3}px`;
+      el.style.animationDuration = `${18 + (i % 5) * 4}s`;
+      el.style.animationDelay = `${(i * 2.1) % 18}s`;
+      whisperLayer.appendChild(el);
+    }
+
+    /* =================================================
+       3. WEB AUDIO ENGINE: CHIME, HEARTBEAT, RAIN & WIND
+       ================================================= */
+    let audioCtx = null;
+    let ambientNode = null;
+    let ambientFilter = null;
+    let ambientGain = null;
+    let analyser = null;
+    let freqData = null;
+
+    function getAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+      return audioCtx;
+    }
+
+    function initAmbientSound() {
+      if (ambientNode) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const bufferLen = ctx.sampleRate * 3;
+        const buffer = ctx.createBuffer(1, bufferLen, ctx.sampleRate);
+        const output = buffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufferLen; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + 0.04 * white) / 1.04;
+          lastOut = output[i];
+          output[i] *= 2.6;
+        }
+        ambientNode = ctx.createBufferSource();
+        ambientNode.buffer = buffer;
+        ambientNode.loop = true;
+
+        ambientFilter = ctx.createBiquadFilter();
+        ambientFilter.type = "bandpass";
+        ambientFilter.frequency.setValueAtTime(950, ctx.currentTime);
+        ambientFilter.Q.setValueAtTime(0.7, ctx.currentTime);
+
+        ambientGain = ctx.createGain();
+        ambientGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+        ambientNode.connect(ambientFilter);
+        ambientFilter.connect(ambientGain);
+        ambientGain.connect(ctx.destination);
+        ambientNode.start();
+      } catch (e) {}
+    }
+
+    function updateAmbientMode(mode) {
+      if (!ambientGain || !ambientFilter || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      if (!isPlaying) {
+        ambientGain.gain.setTargetAtTime(0.0001, now, 0.4);
+        return;
+      }
+      if (mode === "rain") {
+        ambientFilter.type = "bandpass";
+        ambientFilter.frequency.setTargetAtTime(1150, now, 0.8);
+        ambientFilter.Q.setTargetAtTime(0.65, now, 0.8);
+        ambientGain.gain.setTargetAtTime(0.055, now, 0.9);
+      } else if (mode === "mist") {
+        ambientFilter.type = "lowpass";
+        ambientFilter.frequency.setTargetAtTime(420, now, 0.9);
+        ambientGain.gain.setTargetAtTime(0.045, now, 0.9);
+      } else if (mode === "fireflies" || mode === "stars") {
+        ambientFilter.type = "lowpass";
+        ambientFilter.frequency.setTargetAtTime(280, now, 1.0);
+        ambientGain.gain.setTargetAtTime(0.024, now, 1.0);
+      } else {
+        ambientGain.gain.setTargetAtTime(0.008, now, 1.2);
+      }
+    }
+
+    function playSoftChime(baseFreq = 440) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        [1, 1.26, 1.5, 2].forEach((mult, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(baseFreq * mult, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.042, now + i * 0.08 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 1.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 1.7);
+        });
+      } catch (e) {}
+    }
+
+    function playCandleSparkSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(940, now + 0.25);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.05, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      } catch (e) {}
+    }
+
+    function playHeartbeatThump() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        [0, 0.14].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(idx === 0 ? 74 : 58, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(34, now + offset + 0.12);
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.085, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.15);
+        });
+      } catch (e) {}
+    }
+
+    function playSoftWhoosh() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const dur = 0.38;
+        const size = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, size, ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < size; i++) {
+          ch[i] = (Math.random() * 2 - 1) * Math.sin((i / size) * Math.PI);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(800, ctx.currentTime);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+      } catch (e) {}
+    }
+
+    /* =================================================
+       4. BACKGROUND MUSIC + MUSIC-REACTIVE HALO
+       ================================================= */
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const eqBars = document.getElementById("eqBars");
+    const musicText = document.getElementById("musicText");
+    const haloRing = document.getElementById("haloRing");
+    const haloZone = document.getElementById("haloZone");
+    let isPlaying = false;
+    let analyserAttached = false;
+
+    function attachAudioAnalyserSafely() {
+      if (analyserAttached || window.location.protocol === "file:") return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const source = ctx.createMediaElementSource(bgMusic);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 64;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        source.connect(analyser);
+        analyser.connect(ctx.destination);
+        analyserAttached = true;
+      } catch (e) {
+        analyser = null;
+      }
+    }
+
+    function startMusicSmooth() {
+      initAmbientSound();
+      attachAudioAnalyserSafely();
+      bgMusic.volume = 0;
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        eqBars.classList.add("playing");
+        musicText.textContent = "Playing";
+        updateAmbientMode(activeAtmos);
+        let v = 0;
+        const fade = setInterval(() => {
+          if (v < 0.72) {
+            v = Math.min(0.72, v + 0.04);
+            bgMusic.volume = v;
+          } else {
+            clearInterval(fade);
+          }
+        }, 150);
+      }).catch(() => {
+        isPlaying = true;
+        eqBars.classList.add("playing");
+        musicText.textContent = "Ambient";
+        updateAmbientMode(activeAtmos);
+      });
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        eqBars.classList.remove("playing");
+        musicText.textContent = "Paused";
+        updateAmbientMode(activeAtmos);
+      } else {
+        startMusicSmooth();
+      }
+    });
+
+    let haloClock = 0;
+    function updateMusicHalo() {
+      haloClock += 0.045;
+      let energy = 0;
+
+      if (isPlaying) {
+        if (analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+          let sum = 0;
+          for (let i = 0; i < 10; i++) sum += freqData[i];
+          energy = sum / (10 * 255);
+        }
+        if (energy < 0.03) {
+          energy = 0.25 + 0.22 * Math.sin(haloClock * 1.4) + 0.14 * Math.sin(haloClock * 2.9);
+        }
+        const scale = 1 + energy * 0.055;
+        const spread = 24 + energy * 38;
+        const glowAlpha = (0.18 + energy * 0.36).toFixed(2);
+        haloRing.style.transform = `scale(${scale.toFixed(3)})`;
+        haloRing.style.boxShadow = `0 0 ${spread.toFixed(1)}px rgba(245, 223, 176, ${glowAlpha}), inset 0 0 22px rgba(245, 223, 176, 0.12)`;
+        haloRing.style.borderColor = `rgba(245, 223, 176, ${(0.42 + energy * 0.48).toFixed(2)})`;
+      } else {
+        haloRing.style.transform = "scale(1)";
+        haloRing.style.boxShadow = "0 0 28px rgba(212, 174, 94, 0.14), inset 0 0 22px rgba(245, 223, 176, 0.08)";
+        haloRing.style.borderColor = "rgba(212, 174, 94, 0.45)";
+      }
+      requestAnimationFrame(updateMusicHalo);
+    }
+    updateMusicHalo();
+
+    /* =================================================
+       5. 5-ATMOSPHERE CANVAS ENGINE + TOUCH GOLD DUST
+       ================================================= */
+    const moodCanvas = document.getElementById("moodCanvas");
+    const mCtx = moodCanvas.getContext("2d");
+    let W = (moodCanvas.width = window.innerWidth);
+    let H = (moodCanvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      W = moodCanvas.width = window.innerWidth;
+      H = moodCanvas.height = window.innerHeight;
+    });
+
+    let activeAtmos = "rain";
+    let touchDust = [];
+    let dawnSparks = [];
+    let shootingStars = [];
+
+    const particles = Array.from({ length: 68 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.2 + 0.8,
+      speed: Math.random() * 1.4 + 0.6,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    setInterval(() => {
+      if (activeAtmos === "stars" && Math.random() < 0.65) {
+        shootingStars.push({
+          x: Math.random() * W * 0.75,
+          y: Math.random() * H * 0.35,
+          len: Math.random() * 75 + 45,
+          vx: Math.random() * 6 + 5,
+          vy: Math.random() * 3.5 + 2.5,
+          life: 1
+        });
+      }
+    }, 3400);
+
+    function spawnTouchDust(x, y, count = 3) {
+      for (let i = 0; i < count; i++) {
+        touchDust.push({
+          x: x + (Math.random() - 0.5) * 10,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: (Math.random() - 0.5) * 1.2 - 0.25,
+          r: Math.random() * 2.1 + 0.8,
+          alpha: 0.85
+        });
+      }
+      if (touchDust.length > 130) touchDust.splice(0, touchDust.length - 130);
+    }
+
+    function burstDawnLight() {
+      const shades = ["#f5dfb0", "#d4ae5e", "#fff7e6", "#f0c78e"];
+      for (let b = 0; b < 4; b++) {
+        const cx = W * (0.25 + Math.random() * 0.5);
+        const cy = H * (0.25 + Math.random() * 0.42);
+        for (let i = 0; i < 34; i++) {
+          const ang = (Math.PI * 2 * i) / 34;
+          const spd = Math.random() * 3.8 + 1.2;
+          dawnSparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            alpha: 1,
+            color: shades[i % shades.length]
+          });
+        }
+      }
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      spawnTouchDust(e.clientX, e.clientY, 2);
+      const nx = e.clientX / W;
+      const ny = e.clientY / H;
+      document.documentElement.style.setProperty("--tilt-x", `${((0.5 - ny) * 8).toFixed(2)}deg`);
+      document.documentElement.style.setProperty("--tilt-y", `${((nx - 0.5) * 8).toFixed(2)}deg`);
+      document.documentElement.style.setProperty("--glare-x", `${(nx * 100).toFixed(1)}%`);
+      document.documentElement.style.setProperty("--glare-y", `${(ny * 100).toFixed(1)}%`);
+    });
+
+    window.addEventListener("pointerdown", (e) => {
+      spawnTouchDust(e.clientX, e.clientY, 6);
+    });
+
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.gamma === null || e.beta === null) return;
+      const gx = Math.max(-24, Math.min(24, e.gamma));
+      const gy = Math.max(-24, Math.min(24, e.beta - 45));
+      document.documentElement.style.setProperty("--tilt-y", `${(gx * 0.22).toFixed(2)}deg`);
+      document.documentElement.style.setProperty("--tilt-x", `${(-gy * 0.2).toFixed(2)}deg`);
+      document.documentElement.style.setProperty("--glare-x", `${(50 + gx * 1.5).toFixed(1)}%`);
+      document.documentElement.style.setProperty("--glare-y", `${(50 + gy * 1.3).toFixed(1)}%`);
+    });
+
+    function animateAtmosphere() {
+      mCtx.clearRect(0, 0, W, H);
+
+      particles.forEach((p) => {
+        p.phase += 0.022;
+
+        if (activeAtmos === "rain") {
+          p.y += p.speed * 4.2;
+          p.x -= 0.7;
+          if (p.y > H) { p.y = -20; p.x = Math.random() * W; }
+          if (p.x < 0) p.x = W;
+          mCtx.strokeStyle = "rgba(175, 208, 255, 0.22)";
+          mCtx.lineWidth = 1.1;
+          mCtx.beginPath();
+          mCtx.moveTo(p.x, p.y);
+          mCtx.lineTo(p.x - 2.6, p.y + 15);
+          mCtx.stroke();
+        } else if (activeAtmos === "mist") {
+          p.x += p.speed * 0.35;
+          p.y += Math.sin(p.phase) * 0.25;
+          if (p.x > W + 40) { p.x = -40; p.y = Math.random() * H; }
+          const grad = mCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 16);
+          grad.addColorStop(0, "rgba(195, 218, 245, 0.065)");
+          grad.addColorStop(1, "rgba(195, 218, 245, 0)");
+          mCtx.fillStyle = grad;
+          mCtx.beginPath();
+          mCtx.arc(p.x, p.y, p.r * 16, 0, Math.PI * 2);
+          mCtx.fill();
+        } else if (activeAtmos === "fireflies") {
+          p.y -= p.speed * 0.42;
+          p.x += Math.sin(p.phase) * 0.55;
+          if (p.y < -15) { p.y = H + 15; p.x = Math.random() * W; }
+          const a = 0.2 + Math.abs(Math.sin(p.phase)) * 0.55;
+          mCtx.beginPath();
+          mCtx.arc(p.x, p.y, p.r * 1.15, 0, Math.PI * 2);
+          mCtx.fillStyle = `rgba(255, 210, 120, ${a})`;
+          mCtx.fill();
+        } else if (activeAtmos === "stars") {
+          const twinkle = 0.16 + Math.abs(Math.sin(p.phase)) * 0.68;
+          mCtx.beginPath();
+          mCtx.arc(p.x, p.y, p.r * 0.62, 0, Math.PI * 2);
+          mCtx.fillStyle = `rgba(235, 232, 255, ${twinkle})`;
+          mCtx.fill();
+        } else if (activeAtmos === "dawn") {
+          p.y -= p.speed * 0.38;
+          p.x += Math.sin(p.phase) * 0.28;
+          if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
+          const glow = 0.18 + Math.abs(Math.sin(p.phase)) * 0.45;
+          mCtx.beginPath();
+          mCtx.arc(p.x, p.y, p.r * 1.1, 0, Math.PI * 2);
+          mCtx.fillStyle = `rgba(245, 223, 176, ${glow})`;
+          mCtx.fill();
+        }
+      });
+
+      shootingStars.forEach((st, idx) => {
+        st.x += st.vx;
+        st.y += st.vy;
+        st.life -= 0.025;
+        if (st.life <= 0) { shootingStars.splice(idx, 1); return; }
+        const g = mCtx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.52);
+        g.addColorStop(0, `rgba(245, 223, 176, ${st.life})`);
+        g.addColorStop(1, "rgba(245, 223, 176, 0)");
+        mCtx.strokeStyle = g;
+        mCtx.lineWidth = 1.8;
+        mCtx.beginPath();
+        mCtx.moveTo(st.x, st.y);
+        mCtx.lineTo(st.x - st.len, st.y - st.len * 0.52);
+        mCtx.stroke();
+      });
+
+      touchDust.forEach((td, i) => {
+        td.x += td.vx;
+        td.y += td.vy;
+        td.alpha -= 0.026;
+        if (td.alpha <= 0) { touchDust.splice(i, 1); return; }
+        mCtx.beginPath();
+        mCtx.arc(td.x, td.y, td.r, 0, Math.PI * 2);
+        mCtx.fillStyle = `rgba(245, 223, 176, ${td.alpha})`;
+        mCtx.fill();
+      });
+
+      dawnSparks.forEach((sp, i) => {
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.045;
+        sp.alpha -= 0.013;
+        if (sp.alpha <= 0) { dawnSparks.splice(i, 1); return; }
+        mCtx.globalAlpha = sp.alpha;
+        mCtx.beginPath();
+        mCtx.arc(sp.x, sp.y, 2.4, 0, Math.PI * 2);
+        mCtx.fillStyle = sp.color;
+        mCtx.fill();
+        mCtx.globalAlpha = 1;
+      });
+
+      requestAnimationFrame(animateAtmosphere);
+    }
+    animateAtmosphere();
+
+    /* =================================================
+       6. FOGGY RAIN WINDOW INTRO
+       ================================================= */
+    const fogIntro = document.getElementById("fogIntro");
+    const fogCanvas = document.getElementById("fogCanvas");
+    const fCtx = fogCanvas.getContext("2d");
+    const openLetterBtn = document.getElementById("openLetterBtn");
+    let introDismissed = false;
+
+    function paintFogWindow() {
+      const fw = (fogCanvas.width = window.innerWidth);
+      const fh = (fogCanvas.height = window.innerHeight);
+
+      const grad = fCtx.createLinearGradient(0, 0, fw, fh);
+      grad.addColorStop(0, "rgba(18, 30, 56, 0.92)");
+      grad.addColorStop(0.5, "rgba(28, 43, 72, 0.88)");
+      grad.addColorStop(1, "rgba(11, 20, 40, 0.94)");
+      fCtx.fillStyle = grad;
+      fCtx.fillRect(0, 0, fw, fh);
+
+      for (let i = 0; i < 45; i++) {
+        const cx = Math.random() * fw;
+        const cy = Math.random() * fh;
+        const rad = 45 + Math.random() * 90;
+        const rg = fCtx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        rg.addColorStop(0, "rgba(205, 224, 250, 0.09)");
+        rg.addColorStop(1, "rgba(205, 224, 250, 0)");
+        fCtx.fillStyle = rg;
+        fCtx.beginPath();
+        fCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+        fCtx.fill();
+      }
+
+      for (let d = 0; d < 65; d++) {
+        fCtx.fillStyle = "rgba(220, 235, 255, 0.22)";
+        fCtx.beginPath();
+        fCtx.arc(Math.random() * fw, Math.random() * fh, Math.random() * 2.4 + 0.9, 0, Math.PI * 2);
+        fCtx.fill();
+      }
+    }
+    paintFogWindow();
+
+    let wipingFog = false;
+    let wipeStrokes = 0;
+
+    function wipeFogAt(x, y) {
+      if (introDismissed) return;
+      fCtx.globalCompositeOperation = "destination-out";
+      const brush = fCtx.createRadialGradient(x, y, 6, x, y, 48);
+      brush.addColorStop(0, "rgba(0,0,0,0.92)");
+      brush.addColorStop(1, "rgba(0,0,0,0)");
+      fCtx.fillStyle = brush;
+      fCtx.beginPath();
+      fCtx.arc(x, y, 48, 0, Math.PI * 2);
+      fCtx.fill();
+      wipeStrokes++;
+
+      if (wipeStrokes > 46) enterApologyStory();
+    }
+
+    fogCanvas.addEventListener("pointerdown", (e) => {
+      wipingFog = true;
+      fogCanvas.setPointerCapture(e.pointerId);
+      wipeFogAt(e.clientX, e.clientY);
+    });
+    fogCanvas.addEventListener("pointermove", (e) => {
+      if (!wipingFog) return;
+      wipeFogAt(e.clientX, e.clientY);
+    });
+    const stopWipe = () => { wipingFog = false; };
+    fogCanvas.addEventListener("pointerup", stopWipe);
+    fogCanvas.addEventListener("pointercancel", stopWipe);
+
+    function enterApologyStory() {
+      if (introDismissed) return;
+      introDismissed = true;
+      playSoftChime();
+      startMusicSmooth();
+      fogIntro.classList.add("cleared");
+      setTimeout(() => {
+        showCandleLightPrompt();
+      }, 750);
+    }
+
+    openLetterBtn.addEventListener("click", enterApologyStory);
+
+    /* =================================================
+       7. TAP TO LIGHT THE TWO CANDLES FIRST
+       ================================================= */
+    const candleLeft = document.getElementById("candleLeft");
+    const candleRight = document.getElementById("candleRight");
+    let candlesAllLit = false;
+    let litState = { left: false, right: false };
+
+    function showCandleLightPrompt() {
+      fadeStage.innerHTML = `
+        <div class="candle-prompt-msg" id="candlePromptBox">
+          অন্ধকার দূর করতে নিচের মোমবাতি দু'টো ছুঁয়ে জ্বালাও
+          <small>আলো জ্বললেই তোমার জন্য লেখা কথাগুলো শুরু হবে</small>
+        </div>
+      `;
+      pausePill.textContent = "নিচের দু'কোণের মোমবাতিতে ট্যাপ করো";
+    }
+
+    function lightCandle(side, el, e) {
+      if (litState[side]) return;
+      litState[side] = true;
+      el.classList.add("lit");
+      playCandleSparkSound();
+      if (e) spawnTouchDust(e.clientX, e.clientY, 12);
+
+      if (litState.left && litState.right && !candlesAllLit) {
+        candlesAllLit = true;
+        playSoftChime(523.25);
+        const promptBox = document.getElementById("candlePromptBox");
+        if (promptBox) promptBox.style.opacity = "0";
+        setTimeout(() => {
+          renderPage(0);
+        }, 900);
+      }
+    }
+
+    candleLeft.addEventListener("click", (e) => lightCandle("left", candleLeft, e));
+    candleRight.addEventListener("click", (e) => lightCandle("right", candleRight, e));
+
+    function ensureCandlesLit() {
+      if (!candlesAllLit) {
+        litState.left = true;
+        litState.right = true;
+        candlesAllLit = true;
+        candleLeft.classList.add("lit");
+        candleRight.classList.add("lit");
+      }
+    }
+
+    /* =================================================
+       8. HOLD-TO-PAUSE + DOUBLE-TAP NEXT LINE
+       ================================================= */
+    const fadeStage = document.getElementById("fadeStage");
+    const pausePill = document.getElementById("pausePill");
+
+    let isReadingPaused = false;
+    let skipRequested = false;
+    let stagePointerDownTime = 0;
+    let holdPauseTimer = null;
+    let lastTapTimestamp = 0;
+
+    fadeStage.addEventListener("pointerdown", () => {
+      if (!candlesAllLit) return;
+      stagePointerDownTime = performance.now();
+      clearTimeout(holdPauseTimer);
+      holdPauseTimer = setTimeout(() => {
+        isReadingPaused = true;
+        pausePill.textContent = "বিরতি • আঙুল ছাড়লে আবার চলবে";
+        pausePill.classList.add("is-paused");
+      }, 210);
+    });
+
+    function releaseStagePointer() {
+      clearTimeout(holdPauseTimer);
+      const heldDuration = performance.now() - stagePointerDownTime;
+
+      if (isReadingPaused) {
+        isReadingPaused = false;
+        pausePill.textContent = "পজ করতে চেপে ধরো • পরের লাইনে যেতে ডাবল-ট্যাপ করো";
+        pausePill.classList.remove("is-paused");
+        return;
+      }
+
+      if (candlesAllLit && heldDuration < 210) {
+        const now = performance.now();
+        if (now - lastTapTimestamp < 340) {
+          skipRequested = true;
+          lastTapTimestamp = 0;
+        } else {
+          lastTapTimestamp = now;
+        }
+      }
+    }
+
+    fadeStage.addEventListener("pointerup", releaseStagePointer);
+    fadeStage.addEventListener("pointercancel", releaseStagePointer);
+    fadeStage.addEventListener("pointerleave", () => {
+      if (isReadingPaused) releaseStagePointer();
+      clearTimeout(holdPauseTimer);
+    });
+
+    function smartSleep(ms, token, allowSkip = false) {
+      return new Promise((resolve) => {
+        let elapsed = 0;
+        let lastTime = performance.now();
+
+        function tick(now) {
+          if (token !== runToken) {
+            resolve("cancelled");
+            return;
+          }
+          if (allowSkip && skipRequested) {
+            skipRequested = false;
+            resolve("skipped");
+            return;
+          }
+          const dt = now - lastTime;
+          lastTime = now;
+          if (!isReadingPaused) {
+            elapsed += dt;
+          }
+          if (elapsed >= ms) {
+            resolve("done");
+            return;
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    /* =================================================
+       9. PACE CONTROL & PURE ULTRA-SLOW FADE ENGINE
+       ================================================= */
+    let paceMultiplier = 1.0;
+    const paceBtn = document.getElementById("paceBtn");
+    const paceText = document.getElementById("paceText");
+
+    paceBtn.addEventListener("click", () => {
+      if (paceMultiplier === 1.0) {
+        paceMultiplier = 1.35;
+        paceText.textContent = "Ultra Slow";
+      } else if (paceMultiplier === 1.35) {
+        paceMultiplier = 0.75;
+        paceText.textContent = "Normal";
+      } else {
+        paceMultiplier = 1.0;
+        paceText.textContent = "Slow";
+      }
+    });
+
+    const sorryCard = document.getElementById("sorryCard");
+    const chapterSubtitle = document.getElementById("chapterSubtitle");
+    const chapterTitle = document.getElementById("chapterTitle");
+    const moodPng = document.getElementById("moodPng");
+    const pageTag = document.getElementById("pageTag");
+    const linePips = document.getElementById("linePips");
+    const readStatusBar = document.getElementById("readStatusBar");
+    const finaleChamber = document.getElementById("finaleChamber");
+    const dots = document.querySelectorAll(".p-dot");
+
+    let currentIdx = 0;
+    let runToken = 0;
+    let renderedAny = false;
+
+    function updateSkyAndDots(idx) {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`sky${i}`).classList.toggle("active", i === idx + 1);
+      }
+      dots.forEach((d, i) => {
+        d.classList.remove("active", "done");
+        if (i < idx) d.classList.add("done");
+        if (i === idx) d.classList.add("active");
+      });
+    }
+
+    async function renderPage(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= storyPages.length) return;
+
+      ensureCandlesLit();
+      currentIdx = idx;
+      const token = ++runToken;
+      skipRequested = false;
+      isReadingPaused = false;
+      const page = storyPages[idx];
+
+      if (renderedAny) playSoftWhoosh();
+      renderedAny = true;
+
+      sorryCard.classList.add("fading");
+      if ((await smartSleep(1050, token)) === "cancelled") return;
+
+      sorryCard.className = `sorry-card ${page.cardClass} fading`;
+      chapterSubtitle.textContent = page.subtitle;
+      chapterTitle.textContent = page.title;
+      pageTag.textContent = page.tag;
+      moodPng.src = page.png;
+      activeAtmos = page.atmosphere;
+      updateAmbientMode(activeAtmos);
+
+      fadeStage.innerHTML = "";
+      fadeStage.style.display = "flex";
+      readStatusBar.style.display = "flex";
+      pausePill.textContent = "পজ করতে চেপে ধরো • পরের লাইনে যেতে ডাবল-ট্যাপ করো";
+      pausePill.classList.remove("is-paused");
+      finaleChamber.style.display = "none";
+      finaleChamber.classList.remove("visible");
+
+      linePips.innerHTML = "";
+      page.lines.forEach(() => {
+        const pip = document.createElement("span");
+        pip.className = "pip";
+        linePips.appendChild(pip);
+      });
+      const pips = linePips.querySelectorAll(".pip");
+
+      updateSkyAndDots(idx);
+
+      requestAnimationFrame(() => {
+        sorryCard.classList.remove("fading");
+      });
+
+      if ((await smartSleep(1250, token)) === "cancelled") return;
+
+      for (let l = 0; l < page.lines.length; l++) {
+        if (token !== runToken) return;
+
+        pips.forEach((p, i) => {
+          p.classList.remove("active", "done");
+          if (i < l) p.classList.add("done");
+          if (i === l) p.classList.add("active");
+        });
+
+        const lineText = page.lines[l];
+        const lineEl = document.createElement("div");
+        const isBoldEnd = page.isFinal && l === page.lines.length - 1;
+        lineEl.className = "fade-line" + (isBoldEnd ? " final-emphasis" : "");
+        lineEl.textContent = lineText;
+
+        fadeStage.innerHTML = "";
+        fadeStage.appendChild(lineEl);
+        skipRequested = false;
+
+        if ((await smartSleep(80, token)) === "cancelled") return;
+        lineEl.classList.add("visible");
+
+        const holdMs = Math.max(3600, Math.min(6200, lineText.length * 68));
+        const res = await smartSleep((2000 + holdMs) * paceMultiplier, token, true);
+        if (res === "cancelled") return;
+
+        if (res === "skipped") {
+          lineEl.style.transition = "opacity 0.65s ease";
+          lineEl.classList.remove("visible");
+          if ((await smartSleep(680, token)) === "cancelled") return;
+        } else {
+          lineEl.classList.remove("visible");
+          if ((await smartSleep(2050, token)) === "cancelled") return;
+          if ((await smartSleep(420, token)) === "cancelled") return;
+        }
+      }
+
+      if (!page.isFinal) {
+        renderPage(idx + 1);
+      } else {
+        fadeStage.style.display = "none";
+        readStatusBar.style.display = "none";
+        finaleChamber.style.display = "flex";
+        showFinaleStep(heartHealed ? "stepScratch" : "stepRaag");
+        await smartSleep(80, token);
+        finaleChamber.classList.add("visible");
+      }
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIdx > 0) renderPage(currentIdx - 1);
+    });
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      renderPage(currentIdx);
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentIdx < storyPages.length - 1) renderPage(currentIdx + 1);
+    });
+
+    /* =================================================
+       10. FINALE SEQUENCE (RAAG KOMENI -> HEART -> MIST)
+       ================================================= */
+    function showFinaleStep(stepId) {
+      document.querySelectorAll(".finale-step").forEach((el) => {
+        el.classList.remove("shown");
+        el.classList.remove("active");
+      });
+      const target = document.getElementById(stepId);
+      if (!target) return;
+      target.classList.add("active");
+      requestAnimationFrame(() => {
+        setTimeout(() => target.classList.add("shown"), 40);
+      });
+    }
+
+    /* FINALE STEP 1: PLAYFUL RAAG KOMENI / KAAN DHORA INTERACTION */
+    const raagTitle = document.getElementById("raagTitle");
+    const raagSub = document.getElementById("raagSub");
+    const raagYesBtn = document.getElementById("raagYesBtn");
+    const raagNoBtn = document.getElementById("raagNoBtn");
+
+    const kaanDhoraMessages = [
+      {
+        title: "কান ধরছি তো, আর রাগ করে থেকো না প্লিজ",
+        sub: "সত্যিই নিজের ভুলটা বুঝতে পেরেছি..."
+      },
+      {
+        title: "দুই কান ধরে বলছি, এবার একটু নরম হও",
+        sub: "তোমার মুখ ভার দেখলে আমারও খুব কষ্ট হয়"
+      },
+      {
+        title: "কান ধরে উঠবস করব? এবার একটু হাসো প্লিজ",
+        sub: "আর কখনো এমন ভুল করব না কথা দিচ্ছি"
+      },
+      {
+        title: "আজ এই বাটনটা কিছুতেই কাজ করবে না",
+        sub: "পাশের সোনালী বাটনটায় একবার ট্যাপ করো প্লিজ"
+      }
+    ];
+
+    let raagNoCount = 0;
+
+    function handleRaagNo() {
+      const msg = kaanDhoraMessages[raagNoCount % kaanDhoraMessages.length];
+      raagTitle.textContent = msg.title;
+      raagSub.textContent = msg.sub;
+      raagNoCount++;
+
+      const dx = (Math.random() - 0.5) * 115;
+      const dy = (Math.random() - 0.5) * 34;
+      const noScale = Math.max(0.68, 1 - raagNoCount * 0.08);
+      const yesScale = Math.min(1.24, 1 + raagNoCount * 0.06);
+
+      raagNoBtn.style.transform = `translate(${dx}px, ${dy}px) scale(${noScale})`;
+      raagYesBtn.style.transform = `scale(${yesScale})`;
+
+      document.documentElement.style.setProperty("--dawn-bright", Math.min(0.45, raagNoCount * 0.12).toFixed(2));
+      haloZone.classList.remove("plead-wiggle");
+      void haloZone.offsetWidth;
+      haloZone.classList.add("plead-wiggle");
+
+      playCandleSparkSound();
+    }
+
+    raagNoBtn.addEventListener("click", handleRaagNo);
+    raagNoBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      handleRaagNo();
+    });
+
+    raagYesBtn.addEventListener("click", () => {
+      document.documentElement.style.setProperty("--dawn-bright", "0.85");
+      playSoftChime(523.25);
+      showFinaleStep("stepHeart");
+    });
+
+    /* FINALE STEP 2: TOUCH-TO-HEAL CRACKED HEART (2s HOLD + VIBRATION) */
+    const healHeartBtn = document.getElementById("healHeartBtn");
+    const healRingFill = document.getElementById("healRingFill");
+    const heartCrackPath = document.getElementById("heartCrackPath");
+    const heartFillShape = document.getElementById("heartFillShape");
+    const healHint = document.getElementById("healHint");
+
+    const RING_CIRC = 314;
+    const HOLD_MS = 2000;
+    let holdingHeart = false;
+    let holdStart = 0;
+    let holdRaf = null;
+    let pulseInterval = null;
+    let heartHealed = false;
+
+    function vibrateSafe(pattern) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(pattern); } catch (e) {}
+      }
+    }
+
+    function startHealing(e) {
+      if (heartHealed) return;
+      e.preventDefault();
+      holdingHeart = true;
+      holdStart = performance.now();
+      healHeartBtn.classList.add("holding");
+      healHint.textContent = "ফাটল জোড়া লাগছে... আঙুল ছেড়ো না";
+
+      vibrateSafe([45, 90, 55]);
+      playHeartbeatThump();
+
+      pulseInterval = setInterval(() => {
+        if (!holdingHeart) return;
+        vibrateSafe([50, 90, 65]);
+        playHeartbeatThump();
+      }, 640);
+
+      function step(now) {
+        if (!holdingHeart) return;
+        const progress = Math.min(1, (now - holdStart) / HOLD_MS);
+        healRingFill.style.strokeDashoffset = RING_CIRC * (1 - progress);
+        heartCrackPath.style.opacity = (1 - progress).toFixed(2);
+        heartFillShape.setAttribute("fill", `rgba(245, 223, 176, ${(0.14 + progress * 0.72).toFixed(2)})`);
+
+        if (progress >= 1) {
+          finishHealing();
+          return;
+        }
+        holdRaf = requestAnimationFrame(step);
+      }
+      holdRaf = requestAnimationFrame(step);
+    }
+
+    function cancelHealing() {
+      if (!holdingHeart || heartHealed) return;
+      holdingHeart = false;
+      cancelAnimationFrame(holdRaf);
+      clearInterval(pulseInterval);
+      healHeartBtn.classList.remove("holding");
+      healRingFill.style.transition = "stroke-dashoffset 0.4s ease";
+      healRingFill.style.strokeDashoffset = RING_CIRC;
+      heartCrackPath.style.opacity = "1";
+      heartFillShape.setAttribute("fill", "rgba(212, 174, 94, 0.14)");
+      setTimeout(() => { healRingFill.style.transition = ""; }, 420);
+      healHint.textContent = "আরেকটু সময় (২ সেকেন্ড) চেপে ধরে রাখো...";
+    }
+
+    function finishHealing() {
+      heartHealed = true;
+      holdingHeart = false;
+      cancelAnimationFrame(holdRaf);
+      clearInterval(pulseInterval);
+
+      document.documentElement.style.setProperty("--dawn-bright", "1");
+      vibrateSafe([80, 70, 150]);
+      playSoftChime(587.33);
+
+      moodPng.src = "mood_happy.png";
+      pageTag.textContent = "ক্ষমা ও নতুন শুরু";
+      chapterTitle.textContent = "আবার একসাথে";
+
+      showFinaleStep("stepScratch");
+      setTimeout(() => {
+        initMistScratch();
+      }, 120);
+
+      burstDawnLight();
+      setTimeout(burstDawnLight, 700);
+    }
+
+    healHeartBtn.addEventListener("pointerdown", startHealing);
+    healHeartBtn.addEventListener("pointerup", cancelHealing);
+    healHeartBtn.addEventListener("pointerleave", cancelHealing);
+    healHeartBtn.addEventListener("pointercancel", cancelHealing);
+
+    /* FINALE STEP 3: FROSTED SILVER-MIST SCRATCH-TO-REVEAL CANVAS */
+    let mistReady = false;
+
+    function initMistScratch() {
+      if (mistReady) return;
+      mistReady = true;
+
+      const sCanvas = document.getElementById("mistScratchCanvas");
+      const box = document.getElementById("mistScratchBox");
+      const sCtx = sCanvas.getContext("2d");
+
+      const rect = box.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      sCanvas.width = rect.width * dpr;
+      sCanvas.height = rect.height * dpr;
+      sCtx.scale(dpr, dpr);
+
+      const cw = rect.width;
+      const ch = rect.height;
+
+      const grad = sCtx.createLinearGradient(0, 0, cw, ch);
+      grad.addColorStop(0, "#b8c7dc");
+      grad.addColorStop(0.35, "#e6eef8");
+      grad.addColorStop(0.68, "#9fb3cf");
+      grad.addColorStop(1, "#cfdced");
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, cw, ch);
+
+      for (let i = 0; i < 24; i++) {
+        const cx = Math.random() * cw;
+        const cy = Math.random() * ch;
+        const r = 18 + Math.random() * 28;
+        const g = sCtx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, "rgba(255, 255, 255, 0.35)");
+        g.addColorStop(1, "rgba(255, 255, 255, 0)");
+        sCtx.fillStyle = g;
+        sCtx.beginPath();
+        sCtx.arc(cx, cy, r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      sCtx.fillStyle = "#162442";
+      sCtx.font = "600 13px 'Hind Siliguri', sans-serif";
+      sCtx.textAlign = "center";
+      sCtx.textBaseline = "middle";
+      sCtx.fillText("আঙুল দিয়ে কুয়াশা সরিয়ে গোপন প্রতিশ্রুতি দেখো", cw / 2, ch / 2);
+
+      let scratching = false;
+      let moves = 0;
+      let revealed = false;
+
+      function scratchAt(clientX, clientY) {
+        if (revealed) return;
+        const b = sCanvas.getBoundingClientRect();
+        const x = clientX - b.left;
+        const y = clientY - b.top;
+
+        sCtx.globalCompositeOperation = "destination-out";
+        sCtx.beginPath();
+        sCtx.arc(x, y, 22, 0, Math.PI * 2);
+        sCtx.fill();
+
+        spawnTouchDust(clientX, clientY, 3);
+        moves++;
+
+        if (moves % 10 === 0) {
+          const data = sCtx.getImageData(0, 0, sCanvas.width, sCanvas.height).data;
+          let clearedPx = 0;
+          const totalPx = data.length / 4;
+          for (let i = 3; i < data.length; i += 16) {
+            if (data[i] < 128) clearedPx++;
+          }
+          if (clearedPx / (totalPx / 4) > 0.48) {
+            revealed = true;
+            sCanvas.classList.add("cleared");
+            playSoftChime(587.33);
+            burstDawnLight();
+          }
+        }
+      }
+
+      sCanvas.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        scratching = true;
+        sCanvas.setPointerCapture(e.pointerId);
+        scratchAt(e.clientX, e.clientY);
+      });
+
+      sCanvas.addEventListener("pointermove", (e) => {
+        if (!scratching) return;
+        e.preventDefault();
+        scratchAt(e.clientX, e.clientY);
+      });
+
+      const stopScratch = () => { scratching = false; };
+      sCanvas.addEventListener("pointerup", stopScratch);
+      sCanvas.addEventListener("pointercancel", stopScratch);
+    }
+  </script>
+</body>
+</html>
